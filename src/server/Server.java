@@ -22,7 +22,7 @@ public class Server {
     public synchronized void addClient(ConnectedClient newClient) {
         clients.add(newClient);
         int id = newClient.getId();
-        broadcastMessage(new Message("serveur", id + " vient de se connecter"), id);
+        broadcastMessage(new Message("SERVEUR", "Le client " + id + " vient de se connecter"), id);
     }
 
     public synchronized void broadcastMessage(Message mess, int id) {
@@ -41,7 +41,7 @@ public class Server {
         discClient.closeClient();
         if (clients.remove(discClient)) {
             int id = discClient.getId();
-            broadcastMessage(new Message("serveur", id + " vient de se déconnecter"), id);
+            broadcastMessage(new Message("SERVEUR", "Le client " + id + " vient de se déconnecter"), id);
         }
     }
 }

@@ -18,6 +18,6 @@ public class Message implements Serializable {
 
     @Override
     public String toString() {
-        return sender + " : " + content;
+        return "[" + sender + "] " + content ;
     }
 }

@@ -19,13 +19,12 @@ public class ClientSend implements Runnable {
     public void run() {
         try (Scanner sc = new Scanner(System.in)) {
             while (true) {
-                System.out.print("Votre message >> ");
-                System.out.flush();
+                Client.afficherPrompt();
                 if (!sc.hasNextLine()) {
                     break;
                 }
                 String line = sc.nextLine();
-                if ("bye".equalsIgnoreCase(line.trim())) {
+                if (line.trim().toLowerCase().contains("bye")) {
                     break;
                 }
                 out.writeObject(new Message("client", line));

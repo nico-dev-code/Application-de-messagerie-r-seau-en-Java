@@ -34,7 +34,7 @@ public class ConnectedClient implements Runnable {
             in = new ObjectInputStream(socket.getInputStream());
             Message mess;
             while ((mess = (Message) in.readObject()) != null) {
-                mess.setSender(String.valueOf(id));
+                mess.setSender("CLIENT " + id);
                 server.broadcastMessage(mess, id);
             }
         } catch (EOFException e) {

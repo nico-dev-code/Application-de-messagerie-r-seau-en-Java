@@ -31,8 +31,10 @@ public class Client {
         new Thread(new ClientReceive(this, socket)).start();
     }
 
-    public void messageReceived(Message mess) {
+    public synchronized void messageReceived(Message mess) {
+        System.out.print("\r\033[2K");
         System.out.println(mess);
+        afficherPrompt();
     }
 
     public void disconnectedServer() {
@@ -43,4 +45,12 @@ public class Client {
         }
         System.exit(0);
     }
+
+
+    public static synchronized void afficherPrompt() {
+    System.out.print("Votre message >> ");
+    System.out.flush();
+    }
+
+    
 }
